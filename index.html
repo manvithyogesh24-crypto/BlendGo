@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlendGo AI™ — Blend Anywhere. Live Healthier.</title>
+  <meta name="description" content="BlendGo AI is the next-gen rechargeable portable blender designed for gym, travel, office, and everyday life. High torque 22,000 RPM motor with smart AI recommendation.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              50: '#eff6ff',
+              500: '#3b82f6',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              900: '#0f172a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- AOS Animation CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Top Announcement / Festival Sales Engine Header -->
+  <div class="bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500 text-white text-xs py-2 px-4 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="flex items-center gap-2 font-bold">
+        <span class="badge-live px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase animate-pulse">🔥 Independence Day Sale</span>
+        <span>Get Up to 25% OFF + Free Express Shipping across India!</span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px] font-medium">
+        <span>Offer Ends In: <strong id="header-countdown" class="font-mono text-sky-200">14h : 22m : 45s</strong></span>
+        <button onclick="showView('store'); openCartDrawer();" class="underline font-bold hover:text-sky-200 transition">Shop Sale Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header Bar -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" onclick="showView('store')" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-black text-xl shadow-lg shadow-blue-500/30 glow-royal">
+          <i class="fa-solid fa-blender"></i>
+        </div>
+        <div>
+          <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">BlendGo <span class="text-blue-600 dark:text-sky-400">AI™</span></span>
+          <span class="block text-[10px] text-slate-500 dark:text-slate-400 font-semibold tracking-wider uppercase">Blend Anywhere. Live Healthier.</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Button Tabs -->
+      <nav class="hidden lg:flex items-center gap-1 overflow-x-auto text-xs font-bold py-1">
+        <a href="#" data-view="store" class="nav-link px-3 py-2 rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-500/30 glow-royal font-extrabold transition flex items-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-house text-xs"></i> Home
+        </a>
+        <a href="#" data-view="store" class="nav-link px-3 py-2 rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition flex items-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-store text-blue-500 text-xs"></i> Store
+        </a>
+        <a href="#" data-view="manufacturing" class="nav-link px-3 py-2 rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition flex items-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-gears text-purple-500 text-xs"></i> How We Build
+        </a>
+        <a href="#" data-view="investor" class="nav-link px-3 py-2 rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition flex items-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-chart-line text-emerald-500 text-xs"></i> Investor Hub
+        </a>
+        <a href="#" data-view="pitch" class="nav-link px-3 py-2 rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition flex items-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-bolt text-amber-500 text-xs"></i> Why BlendGo Wins
+        </a>
+        <a href="#" data-view="partner" class="nav-link px-3 py-2 rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition flex items-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-handshake text-sky-500 text-xs"></i> Partner Network
+        </a>
+        <a href="#" data-view="support" class="nav-link px-3 py-2 rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition flex items-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-headset text-rose-500 text-xs"></i> Support
+        </a>
+        <a href="#" data-view="admin" class="nav-link px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 transition flex items-center gap-1.5 font-bold shrink-0">
+          <i class="fa-solid fa-shield-halved text-amber-500 text-xs"></i> Admin Panel
+        </a>
+      </nav>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        
+        <!-- BlendCoins Widget -->
+        <button onclick="showView('store'); document.getElementById('blendcoins-section').scrollIntoView({behavior:'smooth'});" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-xs font-bold hover:bg-amber-500/20 transition" title="BlendCoins Loyalty Wallet">
+          <i class="fa-solid fa-coins text-amber-500"></i>
+          <span class="blendcoins-balance">500</span> Coins
+        </button>
+
+        <!-- Wishlist Icon -->
+        <button onclick="showView('store')" class="relative p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 transition" title="Wishlist">
+          <i class="fa-solid fa-heart text-base"></i>
+          <span id="wishlist-badge-count" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center hidden">0</span>
+        </button>
+
+        <!-- Shopping Cart Icon -->
+        <button onclick="openCartDrawer()" class="relative p-2.5 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition shadow-lg shadow-blue-500/25" title="Cart">
+          <i class="fa-solid fa-bag-shopping text-base"></i>
+          <span id="cart-badge-count" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-extrabold flex items-center justify-center">1</span>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button onclick="toggleDarkMode()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 transition" title="Toggle Theme">
+          <i class="fa-solid fa-moon dark:hidden text-base"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-base text-amber-400"></i>
+        </button>
+
+        <!-- Mobile Navigation Menu Toggle Button -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 transition" title="Toggle Navigation Menu">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE NAVIGATION MENU DRAWER -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden bg-slate-900/95 backdrop-blur-xl border-t border-slate-800 p-4 space-y-2">
+      <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+        <a href="#" data-view="store" onclick="closeMobileMenu()" class="nav-link p-3 rounded-xl bg-blue-600 text-white font-extrabold flex items-center gap-2">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+        <a href="#" data-view="store" onclick="closeMobileMenu()" class="nav-link p-3 rounded-xl glass-card text-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-store text-blue-400"></i> Store
+        </a>
+        <a href="#" data-view="manufacturing" onclick="closeMobileMenu()" class="nav-link p-3 rounded-xl glass-card text-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-gears text-purple-400"></i> How We Build
+        </a>
+        <a href="#" data-view="investor" onclick="closeMobileMenu()" class="nav-link p-3 rounded-xl glass-card text-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-chart-line text-emerald-400"></i> Investor Hub
+        </a>
+        <a href="#" data-view="pitch" onclick="closeMobileMenu()" class="nav-link p-3 rounded-xl glass-card text-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-bolt text-amber-400"></i> Why BlendGo Wins
+        </a>
+        <a href="#" data-view="partner" onclick="closeMobileMenu()" class="nav-link p-3 rounded-xl glass-card text-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-handshake text-sky-400"></i> Partner Network
+        </a>
+        <a href="#" data-view="support" onclick="closeMobileMenu()" class="nav-link p-3 rounded-xl glass-card text-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-headset text-rose-400"></i> Support
+        </a>
+        <a href="#" data-view="admin" onclick="closeMobileMenu()" class="nav-link p-3 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 font-extrabold flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-amber-400"></i> Admin Panel
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP VIEWS CONTAINER -->
+  <main class="flex-1">
+
+    <!-- ==================== VIEW 1: STOREFRONT / LANDING PAGE ==================== -->
+    <section id="view-store" class="view-section active">
+      
+      <!-- HERO SECTION -->
+      <div class="relative overflow-hidden hero-gradient-bg py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          <!-- Hero Left Content -->
+          <div data-aos="fade-right">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-sky-400 border border-blue-500/20 text-xs font-bold mb-6">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              ⚡ 1,420 Blenders Sold Today Across India
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white leading-tight">
+              Healthy Smoothies <br>
+              <span class="text-gradient">Anytime, Anywhere</span>
+            </h1>
+
+            <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+              Rechargeable Portable Blender for Gym, Travel, Office and Everyday Life. High-torque 22,000 RPM 6-blade ice crusher in a sleek 450ml BPA-Free Tritan jar.
+            </p>
+
+            <!-- Buttons -->
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <button onclick="document.getElementById('product-catalog-section').scrollIntoView({behavior:'smooth'})" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-2xl shadow-xl shadow-blue-500/30 transition text-sm flex items-center gap-3">
+                <i class="fa-solid fa-bag-shopping"></i> Shop Now (25% OFF)
+              </button>
+
+              <button onclick="showDemoVideoModal()" class="px-8 py-4 glass-card text-slate-800 dark:text-white font-bold rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm flex items-center gap-3">
+                <i class="fa-solid fa-circle-play text-blue-600 dark:text-sky-400 text-lg"></i> Watch Demo
+              </button>
+            </div>
+
+            <!-- Trust Badges Bar -->
+            <div class="mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800/80 grid grid-cols-3 gap-4 text-xs">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-star text-amber-400 text-base"></i>
+                <div>
+                  <span class="font-black text-slate-900 dark:text-white block">4.9 / 5.0 Rating</span>
+                  <span class="text-slate-400 text-[11px]">1,280+ Verified Reviews</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-emerald-500 text-base"></i>
+                <div>
+                  <span class="font-black text-slate-900 dark:text-white block">1-Year Warranty</span>
+                  <span class="text-slate-400 text-[11px]">Instant Replacement</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-truck-fast text-sky-500 text-base"></i>
+                <div>
+                  <span class="font-black text-slate-900 dark:text-white block">Free Shipping</span>
+                  <span class="text-slate-400 text-[11px]">2-Day Express Delivery</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right 3D Visualizer -->
+          <div class="relative text-center" data-aos="fade-left">
+            <div class="w-80 h-80 sm:w-96 sm:h-96 mx-auto rounded-full bg-gradient-to-tr from-blue-600/30 to-sky-400/20 blur-3xl absolute inset-0 animate-pulse-glow"></div>
+            
+            <div class="glass-card rounded-3xl p-8 relative inline-block border border-white/40 dark:border-white/10 glow-royal">
+              <span class="absolute -top-4 -right-4 px-4 py-1.5 bg-amber-400 text-slate-900 font-black text-xs rounded-full shadow-lg">
+                BESTSELLER 🏆
+              </span>
+              <img src="assets/images/pro-hero.png" alt="BlendGo Pro" class="w-72 h-80 sm:w-80 sm:h-96 object-contain mx-auto animate-float">
+              <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-left">
+                <div>
+                  <h4 class="font-black text-slate-900 dark:text-white text-base">BlendGo Pro™</h4>
+                  <span class="text-xs text-slate-400">4000mAh • 22,000 RPM • 6 Blades</span>
+                </div>
+                <button onclick="openProductModal('blendgo-pro')" class="px-4 py-2 bg-blue-600 text-white font-bold rounded-xl text-xs shadow-md">
+                  View 360°
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FLAGSHIP INNOVATION: BLENDGO NOVA QUANTUM™ SHOWCASE -->
+      <div class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-950 p-8 sm:p-12 text-white border-2 border-amber-500/40 shadow-2xl">
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Info (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-black uppercase tracking-wider">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+                🚀 Industry Breakthrough • World's First Flagship Innovation
+              </div>
+
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+                BlendGo Nova Quantum™ <br>
+                <span class="text-gradient">30,000 RPM Sonic + Induction Heat</span>
+              </h2>
+
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Engineered to systematically overcome every legacy portable blender on earth. Combines <strong class="text-sky-300">30,000 RPM MagLev Sonic Cavitation</strong>, <strong class="text-amber-400">Wireless Induction Thermal Heating up to 85°C</strong>, <strong class="text-emerald-400">275nm UV-C Self-Sterilization</strong>, and built-in <strong class="text-purple-300">Bio-Nutrient Spectrometer Scanning</strong>.
+              </p>
+
+              <!-- 4 Innovation Feature Badges -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-bold">
+                <div class="p-3 bg-slate-800/80 rounded-2xl border border-sky-500/30 flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center font-black">
+                    ⚡
+                  </div>
+                  <div>
+                    <span class="text-white block font-black">30,000 RPM MagLev Motor</span>
+                    <span class="text-[11px] text-slate-400">Ice to velvet powder in 8 secs</span>
+                  </div>
+                </div>
+
+                <div class="p-3 bg-slate-800/80 rounded-2xl border border-amber-500/30 flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-black">
+                    🔥
+                  </div>
+                  <div>
+                    <span class="text-white block font-black">Induction Thermal Heating</span>
+                    <span class="text-[11px] text-slate-400">Heat soups & lattes to 85°C</span>
+                  </div>
+                </div>
+
+                <div class="p-3 bg-slate-800/80 rounded-2xl border border-emerald-500/30 flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-black">
+                    🧼
+                  </div>
+                  <div>
+                    <span class="text-white block font-black">UV-C 275nm Sterilization</span>
+                    <span class="text-[11px] text-slate-400">40kHz ultrasonic auto-wash</span>
+                  </div>
+                </div>
+
+                <div class="p-3 bg-slate-800/80 rounded-2xl border border-purple-500/30 flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-black">
+                    📊
+                  </div>
+                  <div>
+                    <span class="text-white block font-black">Bio-Nutrient Spectrometer</span>
+                    <span class="text-[11px] text-slate-400">Scans calories & protein live</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Buttons -->
+              <div class="pt-4 flex flex-wrap items-center gap-4">
+                <button onclick="addToCart('blendgo-nova-quantum')" class="px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-900 font-black rounded-2xl shadow-xl transition text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-bag-shopping"></i> Pre-Order Nova Quantum (₹5,999)
+                </button>
+                <button onclick="openProductModal('blendgo-nova-quantum')" class="px-6 py-4 glass-card text-white font-bold rounded-2xl hover:bg-white/10 transition text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-cube"></i> Inspect 360° Specs
+                </button>
+              </div>
+
+            </div>
+
+            <!-- Right Interactive Competitor Matrix (5 cols) -->
+            <div class="lg:col-span-5">
+              <div class="glass-card rounded-3xl p-6 border border-amber-500/40 bg-slate-900/90 text-xs">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+                  <span class="font-black uppercase tracking-wider text-amber-400">Head-to-Head Superiority</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-extrabold text-[10px]">VERIFIED BENCHMARK</span>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="p-3 bg-slate-800/80 rounded-xl flex items-center justify-between">
+                    <span class="text-slate-300 font-bold">Motor Speed (RPM)</span>
+                    <div class="text-right">
+                      <span class="text-slate-400 text-[10px] block">BlendJet: 20k RPM</span>
+                      <strong class="text-emerald-400 font-black text-sm">Nova: 30,000 RPM 🔥</strong>
+                    </div>
+                  </div>
+
+                  <div class="p-3 bg-slate-800/80 rounded-xl flex items-center justify-between">
+                    <span class="text-slate-300 font-bold">Thermal Heating</span>
+                    <div class="text-right">
+                      <span class="text-slate-400 text-[10px] block">Ninja Blast: NONE</span>
+                      <strong class="text-amber-400 font-black text-sm">Nova: 85°C Induction 🔥</strong>
+                    </div>
+                  </div>
+
+                  <div class="p-3 bg-slate-800/80 rounded-xl flex items-center justify-between">
+                    <span class="text-slate-300 font-bold">Hygiene & Wash</span>
+                    <div class="text-right">
+                      <span class="text-slate-400 text-[10px] block">NutriBullet: Manual</span>
+                      <strong class="text-sky-400 font-black text-sm">Nova: UV-C + Sonic 🧼</strong>
+                    </div>
+                  </div>
+
+                  <div class="p-3 bg-slate-800/80 rounded-xl flex items-center justify-between">
+                    <span class="text-slate-300 font-bold">Battery & Power</span>
+                    <div class="text-right">
+                      <span class="text-slate-400 text-[10px] block">Others: 2,000 mAh</span>
+                      <strong class="text-purple-400 font-black text-sm">Nova: 6,000mAh MagSafe 🔋</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-800 text-center text-[11px] text-slate-400 font-medium">
+                  Designed in India • 2-Year Comprehensive Direct Replacement Warranty
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PRODUCT CATALOG & ADVANCED FILTERS SECTION -->
+      <div id="product-catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-sky-400">Flagship Lineup</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1">Explore BlendGo Portable Blenders</h2>
+          <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-2">Filter by battery capacity, jar size, price, and color to discover your ideal smoothie partner.</p>
+        </div>
+
+        <!-- ADVANCED FILTERS PANEL -->
+        <div class="glass-card rounded-3xl p-6 mb-10 border border-slate-200 dark:border-slate-800" data-aos="fade-up">
+          <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+            
+            <!-- Search Bar -->
+            <div class="relative w-full lg:w-72">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+              <input type="text" id="filter-search" placeholder="Search model or specs..." class="w-full pl-9 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs focus:outline-none focus:border-blue-500">
+            </div>
+
+            <!-- Filter Controls Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:flex items-center gap-4 w-full lg:w-auto text-xs">
+              
+              <!-- Price Slider -->
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Max Price: <span id="filter-price-val" class="text-blue-500">₹5000</span></label>
+                <input type="range" id="filter-price" min="1000" max="5000" step="100" value="5000" class="w-28 sm:w-32">
+              </div>
+
+              <!-- Rating Filter -->
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Min Rating</label>
+                <select id="filter-rating" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="0">All Ratings</option>
+                  <option value="4.5">⭐ 4.5+</option>
+                  <option value="4.8">⭐ 4.8+</option>
+                </select>
+              </div>
+
+              <!-- Battery Capacity Filter -->
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Battery</label>
+                <select id="filter-battery" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="0">Any Battery</option>
+                  <option value="2000">2000 mAh+</option>
+                  <option value="4000">4000 mAh+</option>
+                  <option value="5000">5000 mAh+</option>
+                </select>
+              </div>
+
+              <!-- Capacity Filter -->
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Jar Size</label>
+                <select id="filter-capacity" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="0">Any Size</option>
+                  <option value="350">350 ml+</option>
+                  <option value="450">450 ml+</option>
+                  <option value="600">600 ml+</option>
+                </select>
+              </div>
+
+              <!-- Discount Filter -->
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Discount</label>
+                <select id="filter-discount" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="0">Any Discount</option>
+                  <option value="20">20% OFF+</option>
+                  <option value="25">25% OFF+</option>
+                </select>
+              </div>
+
+              <!-- Color Filter -->
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Color</label>
+                <select id="filter-color" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="all">All Colors</option>
+                  <option value="blue">Royal / Sky Blue</option>
+                  <option value="black">Slate / Carbon Black</option>
+                  <option value="white">Ice White</option>
+                </select>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+            <span id="filtered-count">3 products found</span>
+            <button onclick="resetFilters()" class="text-blue-500 hover:underline font-semibold">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- PRODUCTS GRID CONTAINER -->
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Dynamic JS Injection -->
+        </div>
+      </div>
+
+      <!-- AI RECOMMENDATION QUIZ SECTION -->
+      <div class="bg-slate-100/70 dark:bg-slate-800/40 py-16 my-8">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+          <div class="text-center mb-8">
+            <span class="px-3 py-1 bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-300 font-extrabold text-xs rounded-full">
+              <i class="fa-solid fa-brain mr-1"></i> AI Match Engine
+            </span>
+            <h2 class="text-3xl font-black text-slate-900 dark:text-white mt-2">Find Your Perfect BlendGo Model</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Answer 4 quick lifestyle questions for an instant personalized recommendation.</p>
+          </div>
+
+          <div class="glass-card rounded-3xl p-8 border border-slate-200 dark:border-slate-700">
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full mb-8 overflow-hidden">
+              <div id="quiz-progress-bar" class="bg-blue-600 h-full w-1/4 transition-all duration-300"></div>
+            </div>
+
+            <!-- Quiz Questions Container -->
+            <div id="quiz-questions-wrapper">
+              
+              <!-- Step 1: Persona -->
+              <div id="quiz-step-1" class="space-y-4">
+                <h4 class="text-lg font-extrabold text-slate-900 dark:text-white">Q1: Which persona best describes your primary usage?</h4>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-bold">
+                  <button onclick="selectQuizOption(1, 'persona', 'student', this)" class="quiz-opt-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 transition flex flex-col items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-2xl text-sky-500"></i> Student / Hostel
+                  </button>
+                  <button onclick="selectQuizOption(1, 'persona', 'gym', this)" class="quiz-opt-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 transition flex flex-col items-center gap-2">
+                    <i class="fa-solid fa-dumbbell text-2xl text-emerald-500"></i> Gym / Athlete
+                  </button>
+                  <button onclick="selectQuizOption(1, 'persona', 'traveler', this)" class="quiz-opt-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 transition flex flex-col items-center gap-2">
+                    <i class="fa-solid fa-plane-departure text-2xl text-amber-500"></i> Frequent Traveler
+                  </button>
+                  <button onclick="selectQuizOption(1, 'persona', 'office', this)" class="quiz-opt-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 transition flex flex-col items-center gap-2">
+                    <i class="fa-solid fa-briefcase text-2xl text-blue-500"></i> Office Executive
+                  </button>
+                </div>
+                <div class="flex justify-end pt-4">
+                  <button id="quiz-next-1" disabled onclick="nextQuizStep(2)" class="px-6 py-2.5 bg-blue-600 disabled:opacity-50 text-white font-bold rounded-xl text-xs">
+                    Next Question <i class="fa-solid fa-arrow-right ml-1"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 2: Frequency -->
+              <div id="quiz-step-2" class="space-y-4 hidden">
+                <h4 class="text-lg font-extrabold text-slate-900 dark:text-white">Q2: How often do you plan to blend smoothies per day?</h4>
+                <div class="grid grid-cols-3 gap-4 text-xs font-bold">
+                  <button onclick="selectQuizOption(2, 'frequency', '1', this)" class="quiz-opt-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 transition text-center">
+                    1 Blend / Day
+                  </button>
+                  <button onclick="selectQuizOption(2, 'frequency', '2-3', this)" class="quiz-opt-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 transition text-center">
+                    2 - 3 Blends / Day
+                  </button>
+                  <button onclick="selectQuizOption(2, 'frequency', '4+', this)" class="quiz-opt-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 transition text-center">
+                    4+ Heavy Blends
+                  </button>
+                </div>
+                <div class="flex justify-between pt-4">
+                  <button onclick="prevQuizStep(1)" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 font-bold rounded-xl text-xs">Back</button>
+                  <button id="quiz-next-2" disabled onclick="nextQuizStep(3)" class="px-6 py-2.5 bg-blue-600 disabled:opacity-50 text-white font-bold rounded-xl text-xs">Next</button>
+                </div>
+              </div>
+
+              <!-- Step 3: Priority -->
+              <div id="quiz-step-3" class="space-y-4 hidden">
+                <h4 class="text-lg font-extrabold text-slate-900 dark:text-white">Q3: What is your #1 top priority feature?</h4>
+                <div class="grid grid-cols-3 gap-4 text-xs font-bold">
+                  <button onclick="selectQuizOption(3, 'priority', 'power', this)" class="quiz-opt-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 transition text-center">
+                    💥 Ice Crushing Power
+                  </button>
+                  <button onclick="selectQuizOption(3, 'priority', 'battery', this)" class="quiz-opt-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 transition text-center">
+                    🔋 Long Battery Life
+                  </button>
+                  <button onclick="selectQuizOption(3, 'priority', 'weight', this)" class="quiz-opt-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 transition text-center">
+                    🪶 Ultra Light Weight
+                  </button>
+                </div>
+                <div class="flex justify-between pt-4">
+                  <button onclick="prevQuizStep(2)" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 font-bold rounded-xl text-xs">Back</button>
+                  <button id="quiz-next-3" disabled onclick="nextQuizStep(4)" class="px-6 py-2.5 bg-blue-600 disabled:opacity-50 text-white font-bold rounded-xl text-xs">Next</button>
+                </div>
+              </div>
+
+              <!-- Step 4: Final Trigger -->
+              <div id="quiz-step-4" class="space-y-4 hidden">
+                <h4 class="text-lg font-extrabold text-slate-900 dark:text-white">Q4: Ready for your AI Recommendation?</h4>
+                <p class="text-xs text-slate-500">Our neural matching algorithm will synthesize your input against blender specs.</p>
+                <div class="flex justify-between pt-4">
+                  <button onclick="prevQuizStep(3)" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 font-bold rounded-xl text-xs">Back</button>
+                  <button onclick="nextQuizStep(5)" class="px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-sm shadow-lg shadow-emerald-500/30">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Reveal AI Recommendation
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Quiz Result Container -->
+            <div id="quiz-result-container" class="hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE BLEND SIMULATOR SECTION (Creativity Bonus) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-500">Smoothie Mixologist</span>
+            <h2 class="text-3xl font-black text-slate-900 dark:text-white mt-1">Interactive Blend Simulator</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 mb-6">Select your favorite fruits, milk, and superfoods to calculate calories, protein, and simulate 22,000 RPM blending!</p>
+
+            <!-- Ingredients Selectors -->
+            <div class="space-y-4 text-xs font-bold">
+              
+              <!-- Fruit Selector -->
+              <div>
+                <label class="text-slate-400 block mb-2">1. Choose Fruit Base</label>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="selectIngredient('fruit', 'Strawberry')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white transition">🍓 Strawberry</button>
+                  <button onclick="selectIngredient('fruit', 'Banana')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white transition">🍌 Banana</button>
+                  <button onclick="selectIngredient('fruit', 'Mango')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white transition">🥭 Mango</button>
+                  <button onclick="selectIngredient('fruit', 'Spinach')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white transition">🥬 Spinach</button>
+                </div>
+              </div>
+
+              <!-- Liquid Selector -->
+              <div>
+                <label class="text-slate-400 block mb-2">2. Choose Liquid Base</label>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="selectIngredient('liquid', 'Almond Milk')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white transition">🥛 Almond Milk</button>
+                  <button onclick="selectIngredient('liquid', 'Coconut Water')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white transition">🥥 Coconut Water</button>
+                  <button onclick="selectIngredient('liquid', 'Greek Yogurt')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white transition">🍦 Greek Yogurt</button>
+                </div>
+              </div>
+
+              <!-- Addin Selector -->
+              <div>
+                <label class="text-slate-400 block mb-2">3. Superfood Boost</label>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="selectIngredient('addin', 'Chia Seeds')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white transition">🌱 Chia Seeds</button>
+                  <button onclick="selectIngredient('addin', 'Whey Scoop')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white transition">⚡ Whey Scoop</button>
+                  <button onclick="selectIngredient('addin', 'Raw Honey')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white transition">🍯 Raw Honey</button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Simulated Nutrition Card -->
+            <div class="mt-6 p-4 bg-slate-100 dark:bg-slate-800/80 rounded-2xl grid grid-cols-3 gap-2 text-center">
+              <div>
+                <span class="text-[10px] text-slate-400 block">Est. Calories</span>
+                <span id="sim-cal-val" class="font-extrabold text-blue-600 dark:text-sky-400 text-sm">150 kcal</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block">Protein</span>
+                <span id="sim-protein-val" class="font-extrabold text-emerald-500 text-sm">5.0 g</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block">Dietary Fiber</span>
+                <span id="sim-fiber-val" class="font-extrabold text-amber-500 text-sm">3.5 g</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulator Visualizer Jar -->
+          <div class="glass-card rounded-3xl p-8 text-center relative border border-blue-500/30">
+            <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Virtual Blend Jar</h4>
+            
+            <div id="sim-jar-body" class="w-44 h-64 mx-auto rounded-3xl border-4 border-slate-300 dark:border-slate-600 bg-blue-500/10 flex flex-col justify-end p-4 relative overflow-hidden">
+              <div id="sim-jar-contents" class="text-3xl mb-4 transition-all duration-300">🍓 🥛 🌱</div>
+              <div class="w-full py-2 bg-blue-600/30 backdrop-blur-md rounded-xl text-center">
+                <i id="sim-blade-icon" class="fa-solid fa-fan text-blue-600 dark:text-sky-400 text-2xl"></i>
+              </div>
+            </div>
+
+            <p id="sim-blend-status" class="text-xs font-bold text-slate-500 dark:text-slate-300 mt-4">Ready to blend!</p>
+
+            <button onclick="triggerSimulateBlendAnimation()" class="mt-4 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-2xl text-xs shadow-lg shadow-blue-500/30 transition">
+              <i class="fa-solid fa-bolt mr-2"></i> Start 22,000 RPM Blend
+            </button>
+
+            <div class="mt-4 text-xs text-slate-400">
+              Optimal Blender: <strong id="sim-rec-model" class="text-blue-500">BlendGo Pro™ (22,000 RPM)</strong>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BLENDER COMPARISON MATRIX TABLE -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-sky-400">Side-By-Side Spec Matrix</span>
+          <h2 class="text-3xl font-black text-slate-900 dark:text-white mt-1">Blender Comparison Tool</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Compare specifications, motor speeds, battery mAh, warranties, and unit cost breakdown.</p>
+        </div>
+
+        <div id="comparison-table-container" class="glass-card rounded-3xl p-6">
+          <!-- Dynamic JS Comparison Table -->
+        </div>
+      </div>
+
+      <!-- BUSINESS VALUE & SAVINGS CALCULATOR SECTION -->
+      <div class="bg-slate-100/70 dark:bg-slate-800/40 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          <div>
+            <span class="px-3 py-1 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 font-extrabold text-xs rounded-full">
+              <i class="fa-solid fa-calculator mr-1"></i> Business ROI Calculator
+            </span>
+            <h2 class="text-3xl font-black text-slate-900 dark:text-white mt-3">Calculate Your Monthly Savings</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 mb-6">See how much money you save by switching from commercial juice bars (avg ₹150/smoothie) to homemade BlendGo smoothies!</p>
+
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-400 mb-1">Your Daily Outside Juice/Smoothie Cost: <span id="roi-daily-val" class="text-blue-500 font-bold">₹150</span></label>
+                <input type="range" id="roi-daily-cost" min="50" max="400" step="10" value="150" oninput="calculateROISavings()">
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+                <div class="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl">
+                  <span class="text-slate-400 block">Outside Juice Shop / Mo</span>
+                  <span id="roi-monthly-outside" class="font-extrabold text-rose-500 text-base">₹4,500</span>
+                </div>
+                <div class="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl">
+                  <span class="text-slate-400 block">Monthly Savings with BlendGo</span>
+                  <span id="roi-monthly-savings" class="font-extrabold text-emerald-500 text-base">₹3,300</span>
+                </div>
+              </div>
+
+              <div class="p-4 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/50 rounded-2xl flex justify-between items-center text-xs">
+                <div>
+                  <span class="text-slate-500 dark:text-slate-400 block">Net 1-Year Financial Savings</span>
+                  <span id="roi-annual-savings" class="text-2xl font-black text-blue-600 dark:text-sky-400">₹39,600</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-slate-500 dark:text-slate-400 block">Blender Breakeven</span>
+                  <span id="roi-breakeven-days" class="text-base font-extrabold text-emerald-500">27 Days</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart.js Graph Container -->
+          <div class="glass-card rounded-3xl p-6 h-[400px]">
+            <h4 class="text-xs font-extrabold uppercase text-slate-400 tracking-wider mb-4">12-Month Cumulative Financial Comparison</h4>
+            <div class="h-[320px]">
+              <canvas id="roiChartCanvas"></canvas>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- GAMIFICATION & REWARDS SECTION (Spin Wheel + BlendCoins + Referral) -->
+      <div id="blendcoins-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-500">Gamification Engine</span>
+          <h2 class="text-3xl font-black text-slate-900 dark:text-white mt-1">Spin & Win, BlendCoins™ & Referrals</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Unlock discount vouchers, earn reward points on every purchase, and share your referral link for cash credits.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          <!-- SPIN AND WIN WHEEL CARD -->
+          <div class="glass-card rounded-3xl p-6 text-center border border-blue-500/30 flex flex-col justify-between">
+            <div>
+              <span class="px-3 py-1 bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300 font-extrabold text-xs rounded-full">
+                🎡 Daily Fortune Wheel
+              </span>
+              <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mt-2">Spin & Win Discounts</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Spin to win up to 15% OFF, free bottles, or ₹200 instant coupons!</p>
+            </div>
+
+            <!-- Canvas Wheel -->
+            <div class="relative w-64 h-64 mx-auto my-2">
+              <canvas id="wheelCanvas" width="300" height="300" class="w-full h-full"></canvas>
+              <!-- Arrow Pointer -->
+              <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 text-rose-500 text-2xl">
+                <i class="fa-solid fa-caret-down"></i>
+              </div>
+            </div>
+
+            <button id="spin-wheel-btn" onclick="spinFortuneWheel()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-2xl text-xs shadow-lg shadow-blue-500/25 transition">
+              Spin Wheel Now 🎲
+            </button>
+          </div>
+
+          <!-- BLENDCOINS LOYALTY CARD -->
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 font-extrabold text-xs rounded-full">
+                  🪙 BlendCoins™ Program
+                </span>
+                <span class="text-xs text-slate-400">1 ₹ Spent = 1 Coin</span>
+              </div>
+
+              <div class="p-4 bg-gradient-to-r from-amber-500 to-amber-600 rounded-2xl text-white mb-6">
+                <span class="text-xs font-semibold opacity-90 block">Current Wallet Balance</span>
+                <span class="text-3xl font-black blendcoins-balance">500</span> <span class="text-xs font-bold opacity-90">Coins</span>
+              </div>
+
+              <h4 class="text-xs font-extrabold uppercase text-slate-400 tracking-wider mb-2">Redeem Rewards</h4>
+              <div class="space-y-2 text-xs mb-4">
+                <div class="flex justify-between items-center p-2.5 bg-slate-50 dark:bg-slate-800/50 rounded-xl">
+                  <span>₹50 Off Voucher (500 Coins)</span>
+                  <button onclick="redeemCoins(500, 'COIN50', 50)" class="px-3 py-1 bg-blue-600 text-white font-bold rounded-lg text-[11px]">Redeem</button>
+                </div>
+                <div class="flex justify-between items-center p-2.5 bg-slate-50 dark:bg-slate-800/50 rounded-xl">
+                  <span>₹100 Off Voucher (1000 Coins)</span>
+                  <button onclick="redeemCoins(1000, 'COIN100', 100)" class="px-3 py-1 bg-blue-600 text-white font-bold rounded-lg text-[11px]">Redeem</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coin Activity History -->
+            <div>
+              <h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Activity History</h5>
+              <table class="w-full text-xs" id="coins-history-table"></table>
+            </div>
+          </div>
+
+          <!-- REFERRAL MARKETING SYSTEM CARD -->
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="px-3 py-1 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 font-extrabold text-xs rounded-full">
+                🚀 Viral Referral System
+              </span>
+              <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mt-2">Invite Friends, Earn Cash</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-6">Give your friends ₹100 off on their blender order. You get ₹100 cash wallet credit for every friend who buys!</p>
+
+              <div class="p-4 bg-slate-100 dark:bg-slate-800/80 rounded-2xl mb-6">
+                <span class="text-[10px] text-slate-400 block font-bold uppercase">Your Personal Referral Code</span>
+                <span id="ref-code-display" class="text-xl font-black text-blue-600 dark:text-sky-400 tracking-wider">BLENDGO100</span>
+              </div>
+
+              <div class="flex justify-between items-center p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl text-xs text-emerald-700 dark:text-emerald-400 mb-4">
+                <span>Total Referral Earnings:</span>
+                <span id="ref-earnings-display" class="font-extrabold text-sm">₹300</span>
+              </div>
+            </div>
+
+            <button onclick="copyReferralLink()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl text-xs shadow-lg shadow-emerald-500/25 transition">
+              <i class="fa-solid fa-copy mr-2"></i> Copy Referral Link
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CUSTOMER REVIEWS & SENTIMENT SECTION -->
+      <div class="bg-slate-100/70 dark:bg-slate-800/40 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Verified Buyer Feedback</span>
+              <h2 class="text-3xl font-black text-slate-900 dark:text-white mt-1">Customer Reviews & Sentiment</h2>
+            </div>
+            <div class="flex items-center gap-4 glass-card px-6 py-3 rounded-2xl">
+              <span class="text-3xl font-black text-slate-900 dark:text-white">4.9</span>
+              <div>
+                <div class="text-amber-400 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <span class="text-xs text-slate-400">87% Positive Sentiment</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reviews Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="glass-card rounded-2xl p-6 text-xs">
+              <div class="flex items-center justify-between mb-3">
+                <div class="text-amber-400"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <span class="text-[10px] text-emerald-500 font-bold"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span>
+              </div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">"As a gym enthusiast who travels constantly, BlendGo Pro is a game changer! It crushes frozen whey scoops and ice blocks in 20 seconds. Battery easily lasts 2 weeks."</p>
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-slate-400">
+                <span class="font-bold text-slate-900 dark:text-white">Dr. Rohan Mehta</span>
+                <span>BlendGo Pro Owner</span>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 text-xs">
+              <div class="flex items-center justify-between mb-3">
+                <div class="text-amber-400"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <span class="text-[10px] text-emerald-500 font-bold"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span>
+              </div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">"I carry BlendGo Lite to my college hostel. Super easy pulse self-cleaning — just add water & soap! Saved me over ₹3,000 outside smoothie money this month."</p>
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-slate-400">
+                <span class="font-bold text-slate-900 dark:text-white">Sneha Roy</span>
+                <span>BlendGo Lite Owner</span>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 text-xs">
+              <div class="flex items-center justify-between mb-3">
+                <div class="text-amber-400"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <span class="text-[10px] text-emerald-500 font-bold"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span>
+              </div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">"The digital LED percentage on BlendGo Ultra is awesome. Plus I charged my iPhone using its powerbank function during a trek! Top quality material."</p>
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-slate-400">
+                <span class="font-bold text-slate-900 dark:text-white">Aditya Verma</span>
+                <span>BlendGo Ultra Owner</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SUSTAINABILITY FEATURE SECTION -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="glass-card rounded-3xl p-8 bg-gradient-to-r from-emerald-900/40 to-slate-900 border border-emerald-500/30 text-white flex flex-col md:flex-row items-center justify-between gap-8">
+          <div>
+            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-extrabold rounded-full">
+              🌱 Green Impact Pledge
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black mt-2">For Every Blender Sold, We Plant One Tree</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl">We are committed to net-zero environmental impact. All packaging is 100% recyclable, plastic-free, and sustainably sourced.</p>
+          </div>
+
+          <div class="flex items-center gap-8 shrink-0 text-center">
+            <div>
+              <span class="text-3xl sm:text-4xl font-black text-emerald-400 block">1,840</span>
+              <span class="text-xs text-slate-300 font-semibold">Trees Planted 🌱</span>
+            </div>
+            <div class="border-l border-white/20 pl-8">
+              <span class="text-3xl sm:text-4xl font-black text-sky-400 block">4,600 kg</span>
+              <span class="text-xs text-slate-300 font-semibold">CO2 Saved 🌍</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== VIEW 2: "HOW WE BUILD BLENDGO" (MANUFACTURING) ==================== -->
+    <section id="view-manufacturing" class="view-section py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="px-3 py-1 bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-300 font-extrabold text-xs rounded-full">
+            <i class="fa-solid fa-industry mr-1"></i> Supply Chain Transparency
+          </span>
+          <h1 class="text-4xl font-black text-slate-900 dark:text-white mt-3">How We Build BlendGo</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Take a step-by-step tour inside our precision engineering process, raw material sourcing, and quality testing.</p>
+        </div>
+
+        <!-- Timeline Wrappers -->
+        <div id="mfg-timeline-wrapper" class="space-y-4 max-w-4xl mx-auto mb-16">
+          <!-- Dynamic JS Injection -->
+        </div>
+
+        <!-- BOM & Unit Cost Breakdown -->
+        <div id="bom-breakdown-container" class="max-w-4xl mx-auto">
+          <!-- Dynamic JS Injection -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: INVESTOR HUB & BUSINESS DASHBOARD ==================== -->
+    <section id="view-investor" class="view-section py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-10">
+          <div>
+            <span class="px-3 py-1 bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-300 font-extrabold text-xs rounded-full">
+              <i class="fa-solid fa-chart-line mr-1"></i> Executive Dashboard
+            </span>
+            <h1 class="text-4xl font-black text-slate-900 dark:text-white mt-2">BlendGo Investor Hub</h1>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1.5 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 rounded-xl">
+              🚀 MoM Growth: +34.2%
+            </span>
+            <span class="px-3 py-1.5 bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-300 rounded-xl">
+              Unit Margin: 48.3%
+            </span>
+          </div>
+        </div>
+
+        <!-- FINANCIAL KPI CARDS GRID -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+          <div class="glass-card rounded-2xl p-5">
+            <span class="text-xs font-semibold text-slate-400 block">Total YTD Revenue</span>
+            <span class="text-2xl font-black text-slate-900 dark:text-white mt-1 block">₹42,80,000</span>
+            <span class="text-[11px] text-emerald-500 font-bold flex items-center gap-1 mt-2">
+              <i class="fa-solid fa-arrow-trend-up"></i> +34.2% vs Prev Month
+            </span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <span class="text-xs font-semibold text-slate-400 block">Total Orders Delivered</span>
+            <span class="text-2xl font-black text-slate-900 dark:text-white mt-1 block">1,840 Units</span>
+            <span class="text-[11px] text-emerald-500 font-bold flex items-center gap-1 mt-2">
+              <i class="fa-solid fa-circle-check"></i> 99.4% Fulfillment Rate
+            </span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <span class="text-xs font-semibold text-slate-400 block">Customer Acquisition Cost (CAC)</span>
+            <span class="text-2xl font-black text-blue-600 dark:text-sky-400 mt-1 block">₹250</span>
+            <span class="text-[11px] text-slate-400 flex items-center gap-1 mt-2">
+              Blended Ad & Referral CAC
+            </span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <span class="text-xs font-semibold text-slate-400 block">Customer Lifetime Value (LTV)</span>
+            <span class="text-2xl font-black text-emerald-500 mt-1 block">₹4,850</span>
+            <span class="text-[11px] text-emerald-500 font-bold flex items-center gap-1 mt-2">
+              LTV : CAC Ratio = 19.4x
+            </span>
+          </div>
+        </div>
+
+        <!-- CHARTS GRID ROW 1 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+          <div class="glass-card rounded-3xl p-6 h-[400px]">
+            <h4 class="text-xs font-extrabold uppercase text-slate-400 tracking-wider mb-4">Monthly Sales & Revenue Growth (Jan - Aug 2026)</h4>
+            <div class="h-[320px]">
+              <canvas id="monthlySalesChartCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 h-[400px]">
+            <h4 class="text-xs font-extrabold uppercase text-slate-400 tracking-wider mb-4">Customer Conversion Funnel Analytics</h4>
+            <div class="h-[320px]">
+              <canvas id="funnelChartCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHARTS GRID ROW 2 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+          <div class="glass-card rounded-3xl p-6 h-[380px]">
+            <h4 class="text-xs font-extrabold uppercase text-slate-400 tracking-wider mb-4">BlendGo Pro Unit Cost Breakdown (₹1,550 Cost vs ₹2,999 Price)</h4>
+            <div class="h-[300px]">
+              <canvas id="unitCostChartCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 h-[380px]">
+            <h4 class="text-xs font-extrabold uppercase text-slate-400 tracking-wider mb-4">Customer Sentiment & Review Intelligence</h4>
+            <div class="h-[300px]">
+              <canvas id="sentimentChartCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- MARKETING INTELLIGENCE CENTER (GROWTH ENGINE) -->
+        <div class="mb-10">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Growth Engine — Festival Marketing Campaigns</h3>
+            <span class="text-xs text-blue-500 font-bold">AI Marketing System Active</span>
+          </div>
+
+          <div id="campaigns-grid-wrapper" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Dynamic JS Injection -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: "WHY BLENDGO WINS" (PITCH DECK) ==================== -->
+    <section id="view-pitch" class="view-section py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="px-3 py-1 bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 font-extrabold text-xs rounded-full">
+            🏆 Investor Pitch Deck
+          </span>
+          <h1 class="text-4xl font-black text-slate-900 dark:text-white mt-3">Why BlendGo AI Wins</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Business model, market opportunity, unit economics, and competitive moat analysis.</p>
+        </div>
+
+        <!-- Pitch Deck Slides Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          
+          <!-- Slide 1: The Problem vs Solution -->
+          <div class="glass-card rounded-3xl p-8 border-t-4 border-t-rose-500">
+            <span class="text-xs font-bold text-rose-500 uppercase tracking-wider">Slide 1</span>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-1 mb-4">The Problem & Solution</h3>
+            <div class="space-y-4 text-xs">
+              <div class="p-3 bg-rose-50 dark:bg-rose-950/40 rounded-xl text-rose-800 dark:text-rose-300">
+                <strong>Problem:</strong> Commercial juice shops charge ₹150+ per smoothie, corded blenders are bulky and non-portable, and cheap generic Amazon knockoffs break after 3 uses.
+              </div>
+              <div class="p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl text-emerald-800 dark:text-emerald-300">
+                <strong>Solution:</strong> BlendGo AI™ — High torque 22,000 RPM portable blender in Tritan™ shatterproof bottle with 4000mAh USB-C battery & AI recipe personalization.
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Market Opportunity TAM/SAM/SOM -->
+          <div class="glass-card rounded-3xl p-8 border-t-4 border-t-blue-500">
+            <span class="text-xs font-bold text-blue-500 uppercase tracking-wider">Slide 2</span>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-1 mb-4">Market Size (TAM / SAM / SOM)</h3>
+            <div class="grid grid-cols-3 gap-3 text-center text-xs">
+              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
+                <span class="text-[10px] text-slate-400 block">Global TAM</span>
+                <span class="font-black text-base text-slate-900 dark:text-white">$4.2 Billion</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
+                <span class="text-[10px] text-slate-400 block">India SAM</span>
+                <span class="font-black text-base text-blue-600 dark:text-sky-400">₹850 Crores</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
+                <span class="text-[10px] text-slate-400 block">Year-3 SOM</span>
+                <span class="font-black text-base text-emerald-500">₹45 Crores</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- COMPETITOR MATRIX TABLE -->
+        <div class="glass-card rounded-3xl p-8 mb-16">
+          <h3 class="text-2xl font-black text-slate-900 dark:text-white mb-6">Competitive Advantage Matrix</h3>
+          <div class="overflow-x-auto text-xs">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800">
+                  <th class="p-3 text-slate-400 font-bold uppercase">Features</th>
+                  <th class="p-3 font-black text-blue-600 dark:text-sky-400">BlendGo AI™ (D2C)</th>
+                  <th class="p-3 text-slate-500">Amazon Generic Sellers</th>
+                  <th class="p-3 text-slate-500">Traditional Corded Blenders</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td class="p-3 font-semibold">Motor RPM & Power</td>
+                  <td class="p-3 font-bold text-emerald-500">22,000 RPM Turbo</td>
+                  <td class="p-3 text-slate-400">12,000 RPM Weak</td>
+                  <td class="p-3 text-slate-400">18,000 RPM (Corded Only)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">Battery Capacity</td>
+                  <td class="p-3 font-bold text-emerald-500">4000 mAh (25 Blends)</td>
+                  <td class="p-3 text-slate-400">1200 mAh (4 Blends)</td>
+                  <td class="p-3 text-slate-400">None (Requires Plug)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">Warranty</td>
+                  <td class="p-3 font-bold text-emerald-500">1-Year Replacement</td>
+                  <td class="p-3 text-slate-400">None / 10 Days</td>
+                  <td class="p-3 text-slate-400">1 Year Service Center</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">Portability & Weight</td>
+                  <td class="p-3 font-bold text-emerald-500">490g Lightweight Tumbler</td>
+                  <td class="p-3 text-slate-400">Cheap Plastic 420g</td>
+                  <td class="p-3 text-slate-400">Heavy 2.5 kg Glass Jar</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: CONTACT & SUPPORT ==================== -->
+    <section id="view-support" class="view-section py-12">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-12">
+          <h1 class="text-4xl font-black text-slate-900 dark:text-white">Help & Support Center</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Have questions? We're available 24/7 via live chat, email, or phone support.</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-8 mb-8 space-y-4">
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h3>
+          
+          <details class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl text-xs cursor-pointer">
+            <summary class="font-extrabold text-slate-900 dark:text-white">How do I clean my BlendGo blender?</summary>
+            <p class="mt-2 text-slate-500">Simply fill the jar with warm water and a drop of dish soap, double click the power button, and let it pulse self-clean for 15 seconds! Rinse under tap water.</p>
+          </details>
+
+          <details class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl text-xs cursor-pointer">
+            <summary class="font-extrabold text-slate-900 dark:text-white">Is it safe to crush solid ice cubes?</summary>
+            <p class="mt-2 text-slate-500">Yes! BlendGo Pro and Ultra feature 6 3D laser-sharpened stainless steel blades with a 22,000+ RPM high-torque motor engineered specifically to pulverize ice blocks.</p>
+          </details>
+
+          <details class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl text-xs cursor-pointer">
+            <summary class="font-extrabold text-slate-900 dark:text-white">What is your warranty and return policy?</summary>
+            <p class="mt-2 text-slate-500">Every blender is backed by our 1-Year Comprehensive Replacement Warranty & 7-day hassle-free return policy with doorstep pickup.</p>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: BLENDGO PARTNER NETWORK™ ==================== -->
+    <section id="view-partner" class="view-section hidden py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
+      
+      <!-- HERO BANNER -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-900 via-slate-900 to-indigo-950 p-8 sm:p-12 text-white border border-blue-500/30 shadow-2xl">
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/20 text-sky-300 border border-blue-400/30 text-xs font-bold mb-6">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            🚀 BlendGo Partner Network™ — Business Growth & Revenue Sharing Platform
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            Expand Your Business with <span class="text-gradient">BlendGo AI™</span>
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            Partner with India's leading AI-powered portable blender brand. Collaborate with Fresh Marts, Malls, Gyms, Diet Centers, Health Cafes, Supermarkets, and Influencers to earn up to 20% recurring commissions and drive scalable growth.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <button onclick="document.getElementById('revenue-calculator-section').scrollIntoView({behavior:'smooth'})" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-xl text-xs shadow-lg shadow-blue-500/30 transition flex items-center gap-2">
+              <i class="fa-solid fa-calculator"></i> Calculate Revenue Share
+            </button>
+            <button onclick="document.getElementById('partner-contact-form-section').scrollIntoView({behavior:'smooth'})" class="px-6 py-3 glass-card text-white hover:bg-white/10 font-bold rounded-xl text-xs transition flex items-center gap-2">
+              <i class="fa-solid fa-handshake"></i> Become Authorized Partner
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTNER CATEGORIES ONBOARDING -->
+      <div>
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="px-3 py-1 bg-blue-500/10 text-blue-600 dark:text-sky-400 font-extrabold text-xs rounded-full uppercase tracking-wider">Partner Onboarding</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2">11 Specialized Partner Categories</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">Each partner can register and become an authorized BlendGo seller with tailored commission models.</p>
+        </div>
+
+        <div id="partner-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- COMMISSION STRUCTURE DASHBOARD -->
+      <div class="glass-card rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs rounded-full uppercase tracking-wider">Transparent Model</span>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1">Commission Structure Dashboard</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Transparent payouts designed for maximum partner profitability.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-sky-400 text-xs font-bold border border-blue-500/20">
+              <i class="fa-solid fa-shield-halved mr-1"></i> Guaranteed Monthly Settlement
+            </span>
+          </div>
+        </div>
+
+        <div id="commission-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- REVENUE DISTRIBUTION CALCULATOR -->
+      <div id="revenue-calculator-section" class="glass-card rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-3xl mb-8">
+          <span class="px-3 py-1 bg-blue-500/10 text-blue-600 dark:text-sky-400 font-extrabold text-xs rounded-full uppercase tracking-wider">Interactive Tool</span>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1">Revenue Distribution Calculator</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Simulate earnings per product unit and calculate automated profit distribution.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Controls (Left 6 Cols) -->
+          <div class="lg:col-span-6 space-y-6">
+            
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Select Product Model</label>
+              <select id="calc-product-select" onchange="calculatePartnerRevenue()" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs font-bold focus:outline-none focus:border-blue-500">
+                <option value="blendgo-pro" selected>BlendGo Pro™ (Selling Price: ₹2,999 | Mfg: ₹1,550)</option>
+                <option value="blendgo-lite">BlendGo Lite™ (Selling Price: ₹1,999 | Mfg: ₹980)</option>
+                <option value="blendgo-ultra">BlendGo Ultra™ (Selling Price: ₹4,499 | Mfg: ₹2,100)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Select Partner Channel</label>
+              <select id="calc-category-select" onchange="calculatePartnerRevenue()" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs font-bold focus:outline-none focus:border-blue-500">
+                <option value="gym" selected>Gym / Fitness Studio (15% Commission)</option>
+                <option value="diet_center">Diet & Nutrition Center (15% Commission)</option>
+                <option value="shopping_mall">Shopping Mall Kiosk (12% Commission)</option>
+                <option value="supermarket">Supermarket / Hypermarket (10% Commission)</option>
+                <option value="fresh_mart">Fresh Mart (8% Commission)</option>
+                <option value="health_cafe">Health Cafe (10% Commission)</option>
+                <option value="campus">Campus Ambassador (5% Commission)</option>
+                <option value="influencer">Influencer Partner (10% - 20% Performance)</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-2">
+                <span class="text-slate-700 dark:text-slate-300">Estimated Monthly Units Sold</span>
+                <span id="calc-units-val" class="text-blue-600 dark:text-sky-400 font-black">100 Units / Mo</span>
+              </div>
+              <input type="range" id="calc-units-slider" min="10" max="1000" step="10" value="100" oninput="calculatePartnerRevenue()" class="w-full accent-blue-600">
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 pt-2 text-center text-xs">
+              <div class="p-3 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+                <span class="block text-[10px] text-slate-400">Selling Price</span>
+                <strong id="calc-selling-price" class="text-sm font-black text-slate-900 dark:text-white">₹2,999</strong>
+              </div>
+              <div class="p-3 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+                <span class="block text-[10px] text-slate-400">Manufacturing Cost</span>
+                <strong id="calc-mfg-cost" class="text-sm font-black text-slate-500">₹1,550</strong>
+              </div>
+              <div class="p-3 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+                <span class="block text-[10px] text-slate-400">Gross Profit</span>
+                <strong id="calc-gross-profit" class="text-sm font-black text-emerald-500">₹1,449</strong>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Output Display & Chart (Right 6 Cols) -->
+          <div class="lg:col-span-6 space-y-6">
+            
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-blue-900/40 via-slate-900 to-indigo-950/60 border border-blue-500/30">
+              <div class="grid grid-cols-2 gap-4 pb-4 border-b border-slate-700/60">
+                <div>
+                  <span class="text-[11px] text-emerald-400 font-bold uppercase block">Partner Earnings / Unit</span>
+                  <strong id="calc-partner-earning-unit" class="text-2xl font-black text-emerald-400">₹450</strong>
+                  <span class="text-[10px] text-slate-400 block mt-0.5">Based on <span id="calc-comm-pct">15%</span> Commission</span>
+                </div>
+                <div>
+                  <span class="text-[11px] text-sky-400 font-bold uppercase block">BlendGo Net Profit / Unit</span>
+                  <strong id="calc-blendgo-profit-unit" class="text-2xl font-black text-sky-400">₹999</strong>
+                  <span class="text-[10px] text-slate-400 block mt-0.5">Net Retained Earnings</span>
+                </div>
+              </div>
+
+              <div class="pt-4 grid grid-cols-3 gap-2 text-center">
+                <div>
+                  <span class="text-[10px] text-slate-400 block">Monthly Partner Earnings</span>
+                  <strong id="calc-total-partner-earnings" class="text-sm font-extrabold text-emerald-400">₹45,000</strong>
+                </div>
+                <div>
+                  <span class="text-[10px] text-slate-400 block">Monthly BlendGo Profit</span>
+                  <strong id="calc-total-blendgo-profit" class="text-sm font-extrabold text-sky-400">₹99,900</strong>
+                </div>
+                <div>
+                  <span class="text-[10px] text-slate-400 block">Total GMV</span>
+                  <strong id="calc-total-gmv" class="text-sm font-extrabold text-white">₹2,99,900</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Doughnut Chart Container -->
+            <div class="h-56 relative">
+              <canvas id="partnerRevenueChart"></canvas>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PARTNER PERFORMANCE DASHBOARD & METRICS -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="px-3 py-1 bg-purple-500/10 text-purple-600 dark:text-purple-400 font-extrabold text-xs rounded-full uppercase tracking-wider">Network Telemetry</span>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-1">Partner Performance Dashboard</h3>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <i class="fa-solid fa-arrow-trend-up mr-1"></i> Monthly Growth: +34.5%
+            </span>
+          </div>
+        </div>
+
+        <!-- 9 Core KPI Metrics Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <div class="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Total Partner Sales</span>
+            <div class="text-2xl font-black text-slate-900 dark:text-white mt-2">14,850 Units</div>
+            <span class="text-[11px] text-emerald-500 font-semibold block mt-1">↑ 18.4% vs last month</span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Revenue Generated</span>
+            <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-2">₹4.45 Cr</div>
+            <span class="text-[11px] text-emerald-500 font-semibold block mt-1">Gross Partner GMV</span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Commission Paid</span>
+            <div class="text-2xl font-black text-blue-600 dark:text-sky-400 mt-2">₹58.2 Lakhs</div>
+            <span class="text-[11px] text-slate-400 block mt-1">Distributed to Partners</span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Profit Earned</span>
+            <div class="text-2xl font-black text-purple-600 dark:text-purple-400 mt-2">₹1.48 Cr</div>
+            <span class="text-[11px] text-emerald-500 font-semibold block mt-1">BlendGo Retained Profit</span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Customer Reach</span>
+            <div class="text-2xl font-black text-slate-900 dark:text-white mt-2">1.2M Enthusiasts</div>
+            <span class="text-[11px] text-sky-400 font-semibold block mt-1">Active Footfall Audience</span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Partner Ranking</span>
+            <div class="text-2xl font-black text-amber-500 mt-2">Top 5% Network</div>
+            <span class="text-[11px] text-amber-500 font-semibold block mt-1">High Conversion Tier</span>
+          </div>
+        </div>
+
+        <!-- Highlights Bar: Top & Lowest Performing Partner -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+          <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500 text-slate-900 flex items-center justify-center font-black text-base">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase font-extrabold text-emerald-600 dark:text-emerald-400">Top Performing Partner</span>
+                <h5 class="text-sm font-black text-slate-900 dark:text-white">Gold's Gym Network</h5>
+              </div>
+            </div>
+            <span class="text-xs font-black text-emerald-600 dark:text-emerald-400">1,420 units/mo</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-300 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center font-black text-base">
+                <i class="fa-solid fa-arrow-down-short-wide"></i>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase font-extrabold text-slate-400">Lowest Performing Partner</span>
+                <h5 class="text-sm font-black text-slate-900 dark:text-white">Campus Rep Sector 4</h5>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-slate-400">28 units/mo</span>
+          </div>
+        </div>
+
+        <!-- Leaderboard Table -->
+        <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 overflow-x-auto">
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">Top Performing Partner Rankings</h4>
+            <span class="text-xs text-slate-500">Live Active Rankings</span>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase text-slate-400 font-extrabold">
+                <th class="px-4 py-3">Partner Name</th>
+                <th class="px-4 py-3">Category</th>
+                <th class="px-4 py-3">Location</th>
+                <th class="px-4 py-3">Units Sold</th>
+                <th class="px-4 py-3">Revenue</th>
+                <th class="px-4 py-3">Commission</th>
+                <th class="px-4 py-3">Reward Tier</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SMART PARTNER ANALYTICS & AI RECOMMENDATION ENGINE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Smart Analytics Metrics & Sales Trend (Left 7 Cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs font-bold text-slate-400 uppercase">Sales Trend & Channel Telemetry</span>
+                <h4 class="text-lg font-black text-slate-900 dark:text-white">Smart Partner Analytics</h4>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-sky-400 text-xs font-bold">2026 Telemetry</span>
+            </div>
+
+            <!-- Smart Analytics Highlights Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-center">
+              <div class="p-3 bg-slate-100 dark:bg-slate-800/60 rounded-xl">
+                <span class="text-[10px] text-slate-400 block font-bold">Conversion Rate</span>
+                <strong class="text-base font-black text-emerald-500">16.4% Avg</strong>
+              </div>
+              <div class="p-3 bg-slate-100 dark:bg-slate-800/60 rounded-xl">
+                <span class="text-[10px] text-slate-400 block font-bold">Lead Generation</span>
+                <strong class="text-base font-black text-blue-500">24,500/mo</strong>
+              </div>
+              <div class="p-3 bg-slate-100 dark:bg-slate-800/60 rounded-xl">
+                <span class="text-[10px] text-slate-400 block font-bold">Repeat Customers</span>
+                <strong class="text-base font-black text-purple-500">38.2%</strong>
+              </div>
+              <div class="p-3 bg-slate-100 dark:bg-slate-800/60 rounded-xl">
+                <span class="text-[10px] text-slate-400 block font-bold">Avg Order Value</span>
+                <strong class="text-base font-black text-amber-500">₹3,120</strong>
+              </div>
+            </div>
+
+            <div class="h-60">
+              <canvas id="salesTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Partner Recommendation Engine (Right 5 Cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-card rounded-3xl p-6 border border-blue-500/30 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center text-sm font-black">
+                  <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                  <h4 class="text-base font-black text-slate-900 dark:text-white">AI Partner Recommendation Engine</h4>
+                  <span class="text-[10px] text-emerald-500 font-semibold">• Autonomous Optimizer</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Conversion Benchmarks -->
+            <div class="grid grid-cols-2 gap-3 mb-4 text-xs font-bold">
+              <div class="p-3 bg-slate-100 dark:bg-slate-800/60 rounded-xl">
+                <span class="text-[10px] text-slate-400 block">Fresh Mart Conversion</span>
+                <span class="text-sm font-black text-slate-800 dark:text-slate-200">8%</span>
+              </div>
+              <div class="p-3 bg-slate-100 dark:bg-slate-800/60 rounded-xl">
+                <span class="text-[10px] text-slate-400 block">Mall Conversion</span>
+                <span class="text-sm font-black text-slate-800 dark:text-slate-200">14%</span>
+              </div>
+              <div class="p-3 bg-blue-500/10 border border-blue-500/30 rounded-xl">
+                <span class="text-[10px] text-blue-400 block">Gym Conversion</span>
+                <span class="text-sm font-black text-blue-400">22% 🔥</span>
+              </div>
+              <div class="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl">
+                <span class="text-[10px] text-emerald-400 block">Diet Center Conversion</span>
+                <span class="text-sm font-black text-emerald-400">18% ⭐</span>
+              </div>
+            </div>
+
+            <!-- Dynamic AI Verdict Box -->
+            <div id="ai-recommendation-box" class="mb-4">
+              <div class="p-4 rounded-2xl bg-slate-900 text-white border border-slate-800">
+                <p class="text-xs leading-relaxed font-semibold text-slate-300">
+                  "Allocate more marketing budget to <strong class="text-sky-400">Gyms (22%)</strong> and <strong class="text-sky-400">Diet Centers (18%)</strong> because they deliver the highest conversion rates and customer retention."
+                </p>
+              </div>
+            </div>
+
+            <button id="ai-scan-btn" onclick="runAIOptimizationScan()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-2xl text-xs shadow-lg transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Run Live AI Channel Scan
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PARTNER TIER SYSTEM -->
+      <div>
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="px-3 py-1 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-extrabold text-xs rounded-full uppercase tracking-wider">Incentive Tiers</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2">Partner Tier System & Reward Perks</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">Unlock extra commission bonuses, dedicated account managers, and homepage promotion as your sales volume grows.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Bronze Tier -->
+          <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-amber-700/20 text-amber-600 flex items-center justify-center font-black text-lg mb-4">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <h4 class="text-lg font-black text-slate-900 dark:text-white">Bronze Partner</h4>
+              <span class="text-xs font-bold text-slate-400 block mt-0.5">0 – 100 sales / month</span>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+                <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Standard Commission</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Partner Dashboard Access</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Digital POS Marketing Kit</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-800 text-xs font-bold text-slate-400 text-center">
+              Entry Tier
+            </div>
+          </div>
+
+          <!-- Silver Tier -->
+          <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-slate-300/20 text-slate-300 flex items-center justify-center font-black text-lg mb-4">
+                <i class="fa-solid fa-medal"></i>
+              </div>
+              <h4 class="text-lg font-black text-slate-900 dark:text-white">Silver Partner</h4>
+              <span class="text-xs font-bold text-slate-400 block mt-0.5">101 – 250 sales / month</span>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+                <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> <strong>+2% Bonus Commission</strong></li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Priority Support</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Co-Branded Marketing Assets</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-800 text-xs font-bold text-slate-400 text-center">
+              Silver Perks Unlocked
+            </div>
+          </div>
+
+          <!-- Gold Tier -->
+          <div class="glass-card rounded-3xl p-6 border border-amber-500/40 relative flex flex-col justify-between shadow-xl">
+            <span class="absolute -top-3 right-6 px-3 py-0.5 bg-amber-500 text-slate-900 font-extrabold text-[10px] rounded-full uppercase">Most Popular</span>
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-black text-lg mb-4">
+                <i class="fa-solid fa-crown"></i>
+              </div>
+              <h4 class="text-lg font-black text-slate-900 dark:text-white">Gold Partner</h4>
+              <span class="text-xs font-bold text-amber-500 block mt-0.5">251 – 500 sales / month</span>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+                <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> <strong>+4% Bonus Commission</strong></li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Featured Listing</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Free Retail Counter Display Stand</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-800 text-xs font-bold text-amber-500 text-center">
+              Gold Perks Unlocked
+            </div>
+          </div>
+
+          <!-- Platinum Tier -->
+          <div class="glass-card rounded-3xl p-6 border border-purple-500/40 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-black text-lg mb-4">
+                <i class="fa-solid fa-gem"></i>
+              </div>
+              <h4 class="text-lg font-black text-slate-900 dark:text-white">Platinum Partner</h4>
+              <span class="text-xs font-bold text-purple-400 block mt-0.5">500+ sales / month</span>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+                <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> <strong>+6% Bonus Commission</strong></li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Premium Badge</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Dedicated Manager</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Homepage Promotion</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-800 text-xs font-bold text-purple-400 text-center">
+              VIP Executive Perks
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BUSINESS EXPANSION DASHBOARD -->
+      <div class="glass-card rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800">
+        <div class="mb-8">
+          <span class="px-3 py-1 bg-sky-500/10 text-sky-600 dark:text-sky-400 font-extrabold text-xs rounded-full uppercase tracking-wider">Expansion Metrics</span>
+          <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-1">Business Expansion Dashboard</h3>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
+            <span class="text-[11px] text-slate-400 font-bold block uppercase">Total Active Partners</span>
+            <strong class="text-2xl font-black text-slate-900 dark:text-white mt-1 block">142 Outlets</strong>
+          </div>
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
+            <span class="text-[11px] text-slate-400 font-bold block uppercase">Partner Revenue</span>
+            <strong class="text-2xl font-black text-emerald-500 mt-1 block">₹4.45 Cr</strong>
+          </div>
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
+            <span class="text-[11px] text-slate-400 font-bold block uppercase">Partnership Growth</span>
+            <strong class="text-2xl font-black text-blue-500 mt-1 block">+38.5% MoM</strong>
+          </div>
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
+            <span class="text-[11px] text-slate-400 font-bold block uppercase">Cities Covered</span>
+            <strong class="text-2xl font-black text-purple-500 mt-1 block">24 Cities</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center mt-6">
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
+            <span class="text-[11px] text-slate-400 font-bold block uppercase">Distribution Reach</span>
+            <strong class="text-xl font-black text-slate-900 dark:text-white mt-1 block">350+ Retail Points</strong>
+          </div>
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
+            <span class="text-[11px] text-slate-400 font-bold block uppercase">Market Penetration</span>
+            <strong class="text-xl font-black text-emerald-500 mt-1 block">18.2% Share</strong>
+          </div>
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
+            <span class="text-[11px] text-slate-400 font-bold block uppercase">Customer Acquisition</span>
+            <strong class="text-xl font-black text-blue-500 mt-1 block">62% CAC Savings</strong>
+          </div>
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
+            <span class="text-[11px] text-slate-400 font-bold block uppercase">Advertising Revenue</span>
+            <strong class="text-xl font-black text-amber-500 mt-1 block">₹18.5 Lakhs</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- REGIONAL GROWTH MAP (INDIA) -->
+      <div class="glass-card rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs rounded-full uppercase tracking-wider">Geographic Footprint</span>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-1">Regional Growth Map (India)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Interactive regional distribution and top performing partner hubs across major Indian metros.</p>
+          </div>
+
+          <!-- Region Selector Buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="selectRegion('mumbai')" data-city="mumbai" class="region-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Mumbai</button>
+            <button onclick="selectRegion('bengaluru')" data-city="bengaluru" class="region-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Bengaluru</button>
+            <button onclick="selectRegion('delhi')" data-city="delhi" class="region-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Delhi NCR</button>
+            <button onclick="selectRegion('hyderabad')" data-city="hyderabad" class="region-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Hyderabad</button>
+            <button onclick="selectRegion('pune')" data-city="pune" class="region-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Pune</button>
+            <button onclick="selectRegion('chennai')" data-city="chennai" class="region-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Chennai</button>
+          </div>
+        </div>
+
+        <!-- Regional Stats Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl">
+            <span class="text-[10px] text-slate-400 font-bold block uppercase">Region</span>
+            <strong id="region-name" class="text-sm font-black text-slate-900 dark:text-white mt-1 block">Mumbai Metro</strong>
+          </div>
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl">
+            <span class="text-[10px] text-slate-400 font-bold block uppercase">Partner Outlets</span>
+            <strong id="region-partners" class="text-sm font-black text-blue-500 mt-1 block">38 Stores</strong>
+          </div>
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl">
+            <span class="text-[10px] text-slate-400 font-bold block uppercase">Monthly Sales</span>
+            <strong id="region-sales" class="text-sm font-black text-emerald-500 mt-1 block">4,250 units</strong>
+          </div>
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl">
+            <span class="text-[10px] text-slate-400 font-bold block uppercase">Regional Revenue</span>
+            <strong id="region-revenue" class="text-sm font-black text-purple-500 mt-1 block">₹1.27 Cr</strong>
+          </div>
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl">
+            <span class="text-[10px] text-slate-400 font-bold block uppercase">Top Hotspot</span>
+            <strong id="region-top-city" class="text-sm font-black text-amber-500 mt-1 block">South Mumbai</strong>
+          </div>
+          <div class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-2xl">
+            <span class="text-[10px] text-slate-400 font-bold block uppercase">Q4 Target</span>
+            <strong id="region-target" class="text-sm font-black text-sky-400 mt-1 block">60 Stores</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- FUTURE EXPANSION STRATEGY ROADMAP -->
+      <div>
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="px-3 py-1 bg-purple-500/10 text-purple-600 dark:text-purple-400 font-extrabold text-xs rounded-full uppercase tracking-wider">Vision Roadmap</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2">Future Expansion Strategy</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">Scale roadmap towards pan-India presence and international market penetration.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div class="p-5 glass-card rounded-2xl border border-slate-200/80 dark:border-slate-800 text-center space-y-2">
+            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-black rounded-full">2027</span>
+            <h4 class="text-base font-black text-slate-900 dark:text-white">50 Partner Stores</h4>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Metro Tier-1 Fitness & Premium Mall Rollout.</p>
+          </div>
+          <div class="p-5 glass-card rounded-2xl border border-slate-200/80 dark:border-slate-800 text-center space-y-2">
+            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-black rounded-full">2028</span>
+            <h4 class="text-base font-black text-slate-900 dark:text-white">200 Partner Stores</h4>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Regional Gym Chains & Organic Supermarkets.</p>
+          </div>
+          <div class="p-5 glass-card rounded-2xl border border-slate-200/80 dark:border-slate-800 text-center space-y-2">
+            <span class="px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-black rounded-full">2029</span>
+            <h4 class="text-base font-black text-slate-900 dark:text-white">500 Partner Stores</h4>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Tier-2 Cities & Corporate Wellness Hubs.</p>
+          </div>
+          <div class="p-5 glass-card rounded-2xl border border-amber-500/40 text-center space-y-2 shadow-lg">
+            <span class="px-3 py-1 bg-amber-500 text-slate-900 text-xs font-black rounded-full">2030</span>
+            <h4 class="text-base font-black text-slate-900 dark:text-white">Pan India Presence</h4>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">1,500+ Outlets & National Campus Network.</p>
+          </div>
+          <div class="p-5 glass-card rounded-2xl border border-sky-500/40 text-center space-y-2 shadow-lg">
+            <span class="px-3 py-1 bg-sky-500 text-slate-900 text-xs font-black rounded-full">2031</span>
+            <h4 class="text-base font-black text-slate-900 dark:text-white">International Expansion</h4>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">GCC, Southeast Asia & EU Partner Networks.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTNER REGISTRATION & CONTACT FORM -->
+      <div id="partner-contact-form-section" class="glass-card rounded-3xl p-8 sm:p-12 border border-blue-500/30 max-w-4xl mx-auto shadow-2xl">
+        <div class="text-center mb-8">
+          <span class="px-3 py-1 bg-blue-500/10 text-blue-600 dark:text-sky-400 font-extrabold text-xs rounded-full uppercase tracking-wider">Join The Network</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2">Become an Authorized BlendGo Seller</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Submit your details below. Our B2B Account Manager will verify your business and get in touch within 4 hours.</p>
+        </div>
+
+        <form onsubmit="handlePartnerRegistration(event)" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Business / Partner Name *</label>
+              <input type="text" name="b2b_name" required placeholder="e.g. Gold's Gym Worli or Fresh Organic Mart" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs focus:outline-none focus:border-blue-500">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Select Partner Category *</label>
+              <select id="partner-category-input" name="b2b_category" required class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs font-bold focus:outline-none focus:border-blue-500">
+                <option value="fresh_mart">Fresh Mart (8% Commission)</option>
+                <option value="shopping_mall">Shopping Mall (12% Commission)</option>
+                <option value="supermarket">Supermarket (10% Commission)</option>
+                <option value="gym" selected>Gym & Fitness Center (15% Commission)</option>
+                <option value="diet_center">Diet & Nutrition Center (15% Commission)</option>
+                <option value="health_cafe">Health Cafe (10% Commission)</option>
+                <option value="organic_store">Organic Store (10% Commission)</option>
+                <option value="sports_store">Sports Store (12% Commission)</option>
+                <option value="corporate">Corporate Wellness Program (10% Commission)</option>
+                <option value="campus">Campus Ambassador (5% Commission)</option>
+                <option value="influencer">Influencer Partner (10% - 20% Performance)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Primary Contact Name *</label>
+              <input type="text" name="b2b_contact_person" required placeholder="Anish Mehta" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs focus:outline-none focus:border-blue-500">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Email Address *</label>
+              <input type="email" name="b2b_email" required placeholder="partner@business.com" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs focus:outline-none focus:border-blue-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Phone Number *</label>
+              <input type="tel" name="b2b_phone" required placeholder="+91 98765 43210" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs focus:outline-none focus:border-blue-500">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">City & State *</label>
+              <input type="text" name="b2b_location" required placeholder="Mumbai, Maharashtra" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs focus:outline-none focus:border-blue-500">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Estimated Monthly Footfall / Audience Size</label>
+            <input type="text" name="b2b_footfall" placeholder="e.g. 5,000 active gym members or 50k Instagram followers" class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs focus:outline-none focus:border-blue-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Proposal / Message</label>
+            <textarea name="b2b_message" rows="3" placeholder="Tell us about your business and partnership expectations..." class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs focus:outline-none focus:border-blue-500"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-2xl shadow-xl shadow-blue-500/30 text-sm transition">
+            <i class="fa-solid fa-paper-plane mr-2"></i> Submit Partner Application
+          </button>
+        </form>
+      </div>
+
+    </section>
+
+    <!-- ==================== VIEW: ADMIN PANEL / CONTROL CENTER ==================== -->
+    <section id="view-admin" class="view-section hidden py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
+      
+      <!-- ADMIN HERO BANNER -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-8 sm:p-12 text-white border border-amber-500/30 shadow-2xl">
+        <div class="relative z-10 max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold mb-6">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            🔐 BlendGo AI™ Control Center & Operational Admin Dashboard
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            Real-Time System <span class="text-gradient">Operations & Admin Hub</span>
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            Manage live storefront order fulfillment, review & approve incoming B2B partner applications, adjust product stock levels, monitor financial telemetry, and override marketing engine rules.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <button onclick="simulateIncomingOrder()" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-slate-900 font-black rounded-xl text-xs shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-bolt"></i> Simulate Live Order
+            </button>
+            <button onclick="updateStockLevel('blendgo-pro', 100); updateStockLevel('blendgo-lite', 100); updateStockLevel('blendgo-ultra', 100);" class="px-6 py-3 glass-card text-white hover:bg-white/10 font-bold rounded-xl text-xs transition flex items-center gap-2">
+              <i class="fa-solid fa-boxes-stacked"></i> Batch Restock Products
+            </button>
+            <button onclick="showToast('Financial CSV Report exported to download folder!', 'success')" class="px-6 py-3 glass-card text-white hover:bg-white/10 font-bold rounded-xl text-xs transition flex items-center gap-2">
+              <i class="fa-solid fa-file-export"></i> Export Financial CSV
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 CORE KPI METRICS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800">
+          <span class="text-xs font-bold text-slate-400 uppercase">Gross Revenue (GMV)</span>
+          <div id="admin-total-gmv" class="text-2xl font-black text-emerald-500 mt-2">₹1.42 Cr</div>
+          <span class="text-[11px] text-emerald-500 font-semibold block mt-1">Direct & Partner GMV</span>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800">
+          <span class="text-xs font-bold text-slate-400 uppercase">Pending Dispatches</span>
+          <div id="admin-pending-orders" class="text-2xl font-black text-amber-500 mt-2">1</div>
+          <span class="text-[11px] text-amber-500 font-semibold block mt-1">Action Required</span>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800">
+          <span class="text-xs font-bold text-slate-400 uppercase">Pending Partner Apps</span>
+          <div id="admin-pending-apps" class="text-2xl font-black text-purple-400 mt-2">3</div>
+          <span class="text-[11px] text-purple-400 font-semibold block mt-1">Awaiting B2B Verification</span>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800">
+          <span class="text-xs font-bold text-slate-400 uppercase">System Uptime & Health</span>
+          <div class="text-2xl font-black text-blue-500 mt-2">99.98%</div>
+          <span class="text-[11px] text-emerald-500 font-semibold block mt-1">All Systems Operational</span>
+        </div>
+      </div>
+
+      <!-- LIVE ORDERS FULFILLMENT CENTER -->
+      <div class="glass-card rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="px-3 py-1 bg-blue-500/10 text-blue-600 dark:text-sky-400 font-extrabold text-xs rounded-full uppercase tracking-wider">Fulfillment Control</span>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1">Live Order Operations Center</h3>
+          </div>
+          <button onclick="simulateIncomingOrder()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs transition shadow flex items-center gap-1.5">
+            <i class="fa-solid fa-plus"></i> Simulate Live Order
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase text-slate-400 font-extrabold">
+                <th class="px-4 py-3">Order ID</th>
+                <th class="px-4 py-3">Customer & Location</th>
+                <th class="px-4 py-3">Product Ordered</th>
+                <th class="px-4 py-3">Total Amount</th>
+                <th class="px-4 py-3">Payment</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3 text-right">Fulfillment Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- B2B PARTNER APPLICATIONS APPROVAL HUB -->
+      <div class="glass-card rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="px-3 py-1 bg-purple-500/10 text-purple-600 dark:text-purple-400 font-extrabold text-xs rounded-full uppercase tracking-wider">Verification Queue</span>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1">B2B Partner Network Approval Hub</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Applications submitted through the Partner Network onboarding portal.</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase text-slate-400 font-extrabold">
+                <th class="px-4 py-3">App ID</th>
+                <th class="px-4 py-3">Business Name & Category</th>
+                <th class="px-4 py-3">Contact Person</th>
+                <th class="px-4 py-3">Estimated Footfall</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3 text-right">Approval Decision</th>
+              </tr>
+            </thead>
+            <tbody id="admin-partner-apps-tbody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INVENTORY & STOCK MANAGEMENT CONTROL -->
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="px-3 py-1 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-extrabold text-xs rounded-full uppercase tracking-wider">Warehouse Management</span>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-1">Inventory Control & Stock Monitor</h3>
+          </div>
+        </div>
+
+        <div id="admin-inventory-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- FINANCIAL TELEMETRY CHART -->
+      <div class="glass-card rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs rounded-full uppercase tracking-wider">Revenue Breakdown</span>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-1">Direct D2C vs Partner Channel Telemetry</h3>
+          </div>
+        </div>
+
+        <div class="h-64">
+          <canvas id="adminTelemetryChart"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-white text-xs border-t border-slate-800 mt-auto py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+      
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">
+            <i class="fa-solid fa-blender"></i>
+          </div>
+          <span class="text-lg font-black tracking-tight">BlendGo AI™</span>
+        </div>
+        <p class="text-slate-400 leading-relaxed text-[11px]">
+          Next-generation D2C smart kitchen appliance startup. Blend anywhere, live healthier.
+        </p>
+      </div>
+
+      <div>
+        <h5 class="font-extrabold uppercase text-slate-300 mb-3 text-[11px]">Quick Links</h5>
+        <ul class="space-y-2 text-slate-400">
+          <li><a href="#" onclick="showView('store')" class="hover:text-white">Storefront</a></li>
+          <li><a href="#" onclick="showView('manufacturing')" class="hover:text-white">Manufacturing Transparency</a></li>
+          <li><a href="#" onclick="showView('investor')" class="hover:text-white">Investor Dashboard</a></li>
+          <li><a href="#" onclick="showView('pitch')" class="hover:text-white">Pitch & Strategy Deck</a></li>
+          <li><a href="#" onclick="showView('partner')" class="hover:text-white text-sky-400 font-bold">Partner Network™</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-extrabold uppercase text-slate-300 mb-3 text-[11px]">Sustainability</h5>
+        <p class="text-slate-400 text-[11px]">For every blender sold, we plant one tree with our reforestation partners. 100% plastic-free recyclable packaging.</p>
+      </div>
+
+      <div>
+        <h5 class="font-extrabold uppercase text-slate-300 mb-3 text-[11px]">Newsletter</h5>
+        <div class="flex gap-2">
+          <input type="email" placeholder="Enter your email" class="px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs flex-1 text-white focus:outline-none">
+          <button onclick="showToast('Subscribed to newsletter!', 'success')" class="px-4 py-2 bg-blue-600 text-white font-bold rounded-xl">Join</button>
+        </div>
+      </div>
+
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 mt-8 border-t border-slate-800 text-center text-slate-500 text-[11px]">
+      © 2026 BlendGo AI Technologies Private Limited. All rights reserved. Designed for excellence.
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white dark:bg-slate-900 shadow-2xl transition-transform duration-300 translate-x-full border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
+        <h4 class="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-blue-600"></i> Your Cart
+        </h4>
+        <button onclick="closeCartDrawer()" class="text-slate-400 hover:text-slate-600 p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <!-- Cart Items list -->
+      <div id="cart-drawer-items" class="space-y-3 overflow-y-auto max-h-[340px]">
+        <!-- Dynamic JS Cart items -->
+      </div>
+    </div>
+
+    <!-- Transparent Pricing Summary -->
+    <div id="cart-transparent-summary" class="pt-4 border-t border-slate-200 dark:border-slate-800">
+      <!-- Dynamic JS Summary -->
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-8 max-w-lg w-full max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-black text-slate-900 dark:text-white">One-Click Express Checkout</h3>
+        <button onclick="closeModal('checkout-modal')" class="text-slate-400"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <form onsubmit="processOrder(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-400 mb-1">Full Name</label>
+          <input type="text" required placeholder="Ankit Sharma" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-400 mb-1">Shipping Address</label>
+          <textarea required placeholder="House No, Street, City, Pincode" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl h-20"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-400 mb-1">Payment Method</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="p-3 bg-slate-100 dark:bg-slate-800 rounded-xl border border-blue-500 text-center font-bold cursor-pointer">
+              <input type="radio" name="pay" checked> UPI / QR
+            </label>
+            <label class="p-3 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-center font-bold cursor-pointer">
+              <input type="radio" name="pay"> Card / Net
+            </label>
+            <label class="p-3 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-center font-bold cursor-pointer">
+              <input type="radio" name="pay"> COD
+            </label>
+          </div>
+        </div>
+
+        <div id="checkout-order-summary" class="p-4 bg-slate-100 dark:bg-slate-800/60 rounded-xl"></div>
+
+        <button type="submit" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-xl shadow-emerald-500/30 text-sm transition">
+          <i class="fa-solid fa-lock mr-2"></i> Pay & Complete Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS MODAL -->
+  <div id="order-success-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-8 max-w-md w-full text-center">
+      <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-3xl mx-auto mb-4">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3 class="text-2xl font-black text-slate-900 dark:text-white">Order Confirmed! 🎉</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Thank you for choosing BlendGo AI™. Your portable blender is being dispatched via Express Shipping.</p>
+      
+      <div class="p-3 bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 rounded-xl text-xs font-bold mb-6" id="earned-coins-notice">
+        +2999 BlendCoins™ added to your wallet!
+      </div>
+
+      <button onclick="closeModal('order-success-modal'); showView('store');" class="px-8 py-3 bg-blue-600 text-white font-bold rounded-2xl text-xs shadow-lg">
+        Back to Store
+      </button>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL & 360 MODAL -->
+  <div id="product-detail-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto relative">
+      <button onclick="closeModal('product-detail-modal')" class="absolute top-6 right-6 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+      <div id="product-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- DEMO VIDEO PLAYER MODAL -->
+  <div id="demo-video-modal" class="fixed inset-0 z-50 bg-slate-900/90 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-3xl w-full relative text-center border border-blue-500/40 shadow-2xl">
+      <button onclick="closeDemoVideoModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2 text-xl z-20"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="flex items-center gap-2 mb-4">
+        <span class="px-2.5 py-0.5 bg-blue-500/20 text-sky-400 border border-blue-500/30 text-[10px] font-black rounded-full uppercase">
+          🔥 4K Ultra HD Demonstration
+        </span>
+        <h4 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">BlendGo Pro™ 22,000 RPM Ice Crushing Power</h4>
+      </div>
+
+      <div class="aspect-video bg-slate-950 rounded-2xl overflow-hidden relative border border-slate-800 shadow-2xl">
+        <video id="demo-video-element" controls autoplay loop playsinline class="w-full h-full object-cover">
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-fruits-blending-in-a-blender-43180-large.mp4" type="video/mp4">
+          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-slate-400 font-medium">⚡ High-Torque 6-Leaf Stainless Steel Blades • 30-Second Auto Cycle</span>
+        <button onclick="openCartDrawer(); closeDemoVideoModal();" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-xl shadow-lg transition">
+          <i class="fa-solid fa-bag-shopping mr-1.5"></i> Get BlendGo Pro (25% OFF)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXIT INTENT POPUP MODAL -->
+  <div id="exit-intent-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-8 max-w-md w-full text-center relative border-2 border-amber-500">
+      <button onclick="closeModal('exit-intent-modal')" class="absolute top-4 right-4 text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+      <span class="px-3 py-1 bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 font-black text-xs rounded-full">
+        WAIT! DON'T MISS THIS 🎁
+      </span>
+      <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-3">Get Extra ₹100 Off Today</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-6">Use coupon code <strong class="text-blue-500 font-mono text-sm">BLENDGO100</strong> before leaving!</p>
+      
+      <button onclick="applyCouponCode(); closeModal('exit-intent-modal'); openCartDrawer();" class="w-full py-3 bg-amber-500 hover:bg-amber-600 text-slate-900 font-black rounded-2xl text-xs shadow-lg">
+        Claim ₹100 Coupon Now
+      </button>
+    </div>
+  </div>
+
+  <!-- AI CHATBOT ASSISTANT WIDGET -->
+  <div class="fixed bottom-6 right-6 z-40">
+    <button onclick="toggleChatWidget()" class="w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center text-2xl shadow-2xl glow-royal transition transform hover:scale-110">
+      <i class="fa-solid fa-robot"></i>
+    </button>
+
+    <div id="chat-window" class="hidden absolute bottom-16 right-0 w-80 sm:w-96 glass-card rounded-3xl p-4 shadow-2xl border border-blue-500/30 flex-col h-96">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div>
+            <h5 class="text-xs font-bold text-slate-900 dark:text-white">Blendy AI Assistant</h5>
+            <span class="text-[10px] text-emerald-500 font-semibold">• Online</span>
+          </div>
+        </div>
+        <button onclick="toggleChatWidget()" class="text-slate-400 text-xs"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div id="chat-messages-container" class="flex-1 overflow-y-auto space-y-3 py-3">
+        <div class="flex items-start gap-2">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="p-3 bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none text-xs text-slate-800 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60">
+            Hello! I'm Blendy AI. How can I help you choose your portable blender today? Ask me about specs, prices, or smoothie recipes!
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="handleSendChatMessage(event)" class="flex gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <input type="text" id="chat-input" placeholder="Type a message..." class="flex-1 px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none">
+        <button type="submit" class="px-3 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ai-quiz.js"></script>
+  <script src="js/blend-simulator.js"></script>
+  <script src="js/roi-calculator.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/manufacturing.js"></script>
+  <script src="js/investor-hub.js"></script>
+  <script src="js/partner-network.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/ai-chatbot.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
